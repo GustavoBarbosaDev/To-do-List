@@ -3,7 +3,26 @@ const entradaTarefa = document.getElementById('entrada-tarefa');
 const listaTarefas = document.getElementById('lista-tarefas');
 const mensagemVazia = document.getElementById('mensagem-vazia');
 
+const CHAVE_ARMAZENAMENTO = 'lista-de-tarefas';
+
 let tarefas = [];
+
+function carregarTarefas() {
+  const dadosSalvos = localStorage.getItem(CHAVE_ARMAZENAMENTO);
+
+  if (!dadosSalvos) return [];
+
+  try {
+    return JSON.parse(dadosSalvos);
+  } catch (erro) {
+    console.error('Não foi possível ler as tarefas salvas:', erro);
+    return [];
+  }
+}
+
+function salvarTarefas() {
+  localStorage.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify(tarefas));
+}
 
 function renderizar() {
   listaTarefas.innerHTML = '';
@@ -37,12 +56,14 @@ function renderizar() {
 
 function adicionarTarefa(texto) {
   tarefas.push({ id: Date.now(), texto, concluida: false });
+  salvarTarefas(); 
   renderizar();
 }
 
 function alternarTarefa(id) {
   const tarefa = tarefas.find((t) => t.id === id);
   if (tarefa) tarefa.concluida = !tarefa.concluida;
+  salvarTarefas();
   renderizar();
 }
 
@@ -51,6 +72,7 @@ function excluirTarefa(id) {
   if (!confirmado) return;
 
   tarefas = tarefas.filter((t) => t.id !== id);
+  salvarTarefas();
   renderizar();
 }
 
@@ -80,5 +102,7 @@ formularioTarefa.addEventListener('submit', (evento) => {
 entradaTarefa.addEventListener('animationend', () => {
   entradaTarefa.classList.remove('erro');
 });
+
+tarefas = carregarTarefas();
 
 renderizar();

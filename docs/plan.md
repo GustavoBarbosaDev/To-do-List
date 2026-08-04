@@ -4,7 +4,7 @@ Este projeto é de tela única, onde na parte superior terá um campo de texto p
 
 Ao enviar a tarefa, ela será adicionada ao final de uma lista exibida logo abaixo desse campo de texto.
 
-As tarefas serão armazenadas em um array dentro do próprio JavaScript, sem uso de nenhuma ferramenta ou sistema externo (sem localStorage ou backend) — os dados são perdidos ao recarregar a página.
+As tarefas são armazenadas em um array dentro do próprio JavaScript e persistidas no `localStorage` do navegador, sem uso de backend — os dados continuam disponíveis mesmo após atualizar ou fechar a página.
 
 Cada tarefa precisa ter:
 - id único (ex: gerado via `Date.now()` ou contador incremental), usado para localizar a tarefa nas ações de marcar/desmarcar e deletar
@@ -21,6 +21,11 @@ Regras de validação e interação do campo de texto:
 - Pressionar Enter com o campo focado também deve adicionar a tarefa, com o mesmo comportamento do botão
 - Após adicionar a tarefa, o campo de texto deve ser limpo e receber foco novamente
 - Exibir feedback visual de erro quando o envio for inválido
+
+Persistência de dados:
+- O array `tarefas` é salvo no `localStorage` (via `JSON.stringify`) toda vez que uma tarefa é adicionada, marcada/desmarcada ou excluída
+- Ao abrir a página, o `localStorage` é lido (via `JSON.parse`) e usado para preencher o array `tarefas` antes da primeira renderização
+- Caso não haja nada salvo (primeira visita) ou o conteúdo salvo esteja inválido, a lista inicia vazia sem gerar erro
 
 Estado vazio:
 - Quando não houver nenhuma tarefa na lista, exibir uma mensagem simples (ex: "Nenhuma tarefa adicionada") no lugar da lista
@@ -44,15 +49,15 @@ CSS:
 JavaScript:
 - Trabalhar sempre com `const` e `let` corretamente
 - Usar um array local para armazenar o estado das tarefas
-- Crie funções claras e reutilizáveis como `renderizar`, `adicionarTarefa`, `alternarTarefa` e `excluirTarefa`
+- Crie funções claras e reutilizáveis como `renderizar`, `adicionarTarefa`, `alternarTarefa`, `excluirTarefa`, `salvarTarefas` e `carregarTarefas`
 - Usar `textContent` para inserir texto seguro no DOM
 - Manipular classes com `classList.add`, `classList.remove` e `classList.toggle`
 - Usar métodos de array: `forEach`, `find`, `filter`, `push`
 - Usar callbacks de evento para `submit`, `click`, `change`, `input`, `invalid` e `animationend`
 - Mostrar validação personalizada com `setCustomValidity`
+- Usar `localStorage.getItem`/`setItem` com `JSON.stringify`/`JSON.parse` para persistir e recuperar o array de tarefas entre sessões
 
 Melhorias futuras:
-- Salvar tarefas no `localStorage` para manter após recarregar a página
 - Adicionar filtros de exibição (todas, pendentes, concluídas)
 - Permitir edição de tarefas existentes
 - Incluir um modal ou aviso customizado em vez de `window.confirm`
