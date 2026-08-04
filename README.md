@@ -20,6 +20,25 @@ Mais do que uma lista de tarefas, este projeto é um registro prático de tudo q
 - CSS3
 - JavaScript (ES6+)
 
+## Estrutura do projeto
+A organização do repositório está dividida da seguinte forma:
+
+```text
+To-do-List/
+├── index.html
+├── README.md
+├── assets/
+│   ├── script.js
+│   └── style.css
+└── docs/
+    └── plan.md
+```
+
+- `index.html`: contém a estrutura principal da interface da aplicação;
+- `assets/style.css`: armazena os estilos, responsividade e animações visuais;
+- `assets/script.js`: reúne a lógica da aplicação, incluindo adição, conclusão e remoção de tarefas;
+- `docs/plan.md`: documento com o planejamento ou anotações do projeto.
+
 ## O que estudei e apliquei neste projeto
 
 ### HTML e CSS
